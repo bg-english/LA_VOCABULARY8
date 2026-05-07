@@ -8,21 +8,35 @@
   <style>
     *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
 
+    /* ── BOSTON FLEX PALETTE ─────────────────────────────────────────── */
     :root {
-      --bg: #0b0f1a;
-      --surface: #111827;
-      --surface2: #1a2235;
-      --border: rgba(255,255,255,0.07);
-      --border-bright: rgba(255,255,255,0.15);
-      --text: #e8edf5;
-      --muted: #7a8ba0;
-      --c1: #3dd68c;
-      --c2: #5ba4f5;
-      --c3: #f5a623;
-      --c4: #e05a7c;
-      --c5: #a78bfa;
-      --c6: #34d1bf;
-      --c7: #fb923c;
+      --navy:   #002b6e;          /* logo outer ring          */
+      --navy2:  #001a47;          /* deeper navy              */
+      --red:    #cc2027;          /* logo center circle       */
+      --gold:   #f5c518;          /* logo stars               */
+      --orange: #f47920;          /* logo flame               */
+      --white:  #ffffff;
+
+      /* page surfaces */
+      --bg:       #050c1e;
+      --surface:  #0b1530;
+      --surface2: #112045;
+      --border:       rgba(245,197,24,0.10);
+      --border-bright: rgba(245,197,24,0.22);
+
+      /* text */
+      --text:  #edf1fa;
+      --muted: #7a90b8;
+
+      /* per-list accent colours (all drawn from logo palette) */
+      --c1: #f5c518;   /* gold  */
+      --c2: #f47920;   /* orange */
+      --c3: #cc2027;   /* red   */
+      --c4: #5ba4f5;   /* sky blue (complements navy) */
+      --c5: #ffd448;   /* bright gold */
+      --c6: #ff6b35;   /* warm orange-red */
+      --c7: #4db8ff;   /* ice blue */
+
       --mono: 'Space Mono', monospace;
       --sans: 'DM Sans', sans-serif;
     }
@@ -36,33 +50,53 @@
       overflow-x: hidden;
     }
 
+    /* subtle grid */
     body::before {
       content: '';
-      position: fixed;
-      inset: 0;
+      position: fixed; inset: 0;
       background-image:
-        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+        linear-gradient(rgba(245,197,24,0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(245,197,24,0.025) 1px, transparent 1px);
       background-size: 40px 40px;
-      pointer-events: none;
-      z-index: 0;
+      pointer-events: none; z-index: 0;
     }
 
     .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
 
+    /* ── HEADER ──────────────────────────────────────────────────────── */
     header {
-      padding: 3rem 0 2.5rem;
-      border-bottom: 1px solid var(--border);
+      padding: 2.5rem 0 2rem;
+      border-bottom: 1px solid var(--border-bright);
       margin-bottom: 2.5rem;
     }
 
+    .header-inner {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .logo-wrap {
+      flex-shrink: 0;
+    }
+
+    .logo-wrap img {
+      width: 80px;
+      height: 80px;
+      object-fit: contain;
+      filter: drop-shadow(0 0 12px rgba(245,197,24,0.35));
+    }
+
+    .header-text { flex: 1; min-width: 200px; }
+
     .header-tag {
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.15em;
+      font-size: 10px;
+      letter-spacing: 0.18em;
       text-transform: uppercase;
-      color: var(--c1);
-      margin-bottom: 1rem;
+      color: var(--gold);
+      margin-bottom: 0.6rem;
       display: flex;
       align-items: center;
       gap: 8px;
@@ -73,38 +107,39 @@
       display: inline-block;
       width: 6px; height: 6px;
       border-radius: 50%;
-      background: var(--c1);
+      background: var(--gold);
       animation: pulse 2s ease-in-out infinite;
     }
 
     @keyframes pulse {
       0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(0.8); }
+      50%       { opacity: 0.35; transform: scale(0.75); }
     }
 
     h1 {
       font-family: var(--mono);
-      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-size: clamp(1.5rem, 3.8vw, 2.4rem);
       font-weight: 700;
       line-height: 1.1;
       letter-spacing: -0.02em;
       color: var(--text);
-      margin-bottom: 0.6rem;
+      margin-bottom: 0.4rem;
     }
 
-    h1 span { color: var(--c1); }
+    h1 span { color: var(--gold); }
 
     .subtitle {
-      font-size: 1rem;
+      font-size: 0.9rem;
       color: var(--muted);
       font-weight: 300;
-      margin-top: 0.5rem;
+      margin-top: 0.4rem;
     }
 
+    /* ── STATS ───────────────────────────────────────────────────────── */
     .stats {
       display: flex;
       gap: 2rem;
-      margin-top: 1.5rem;
+      margin-top: 1.4rem;
       flex-wrap: wrap;
     }
 
@@ -112,18 +147,19 @@
 
     .stat-n {
       font-family: var(--mono);
-      font-size: 1.4rem;
+      font-size: 1.35rem;
       font-weight: 700;
-      color: var(--text);
+      color: var(--gold);
     }
 
     .stat-l {
-      font-size: 11px;
+      font-size: 10px;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       color: var(--muted);
     }
 
+    /* ── CONTROLS ────────────────────────────────────────────────────── */
     .controls {
       display: flex;
       gap: 0.75rem;
@@ -132,9 +168,7 @@
     }
 
     .search-wrap {
-      flex: 1;
-      min-width: 200px;
-      position: relative;
+      flex: 1; min-width: 200px; position: relative;
     }
 
     .search-wrap input {
@@ -142,7 +176,7 @@
       background: var(--surface);
       border: 1px solid var(--border-bright);
       border-radius: 8px;
-      padding: 0.6rem 0.6rem 0.6rem 2.5rem;
+      padding: 0.6rem 0.6rem 0.6rem 2.4rem;
       color: var(--text);
       font-family: var(--sans);
       font-size: 14px;
@@ -151,99 +185,87 @@
       transition: border-color 0.2s;
     }
 
-    .search-wrap input:focus { border-color: var(--c1); }
+    .search-wrap input:focus { border-color: var(--gold); }
     .search-wrap input::placeholder { color: var(--muted); }
 
     .search-icon {
-      position: absolute;
-      left: 0.75rem;
-      top: 50%;
+      position: absolute; left: 0.75rem; top: 50%;
       transform: translateY(-50%);
-      color: var(--muted);
-      font-size: 14px;
-      pointer-events: none;
+      color: var(--muted); font-size: 14px; pointer-events: none;
     }
 
-    .filters {
-      display: flex;
-      gap: 0.5rem;
-      flex-wrap: wrap;
-    }
+    .filters { display: flex; gap: 0.5rem; flex-wrap: wrap; }
 
     .filter-btn {
-      padding: 0.5rem 1rem;
+      padding: 0.45rem 0.9rem;
       border-radius: 8px;
       border: 1px solid var(--border-bright);
       background: var(--surface);
       color: var(--muted);
       font-family: var(--mono);
-      font-size: 11px;
-      letter-spacing: 0.08em;
+      font-size: 10px;
+      letter-spacing: 0.07em;
       cursor: pointer;
       transition: all 0.2s;
       white-space: nowrap;
     }
 
-    .filter-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
-    .filter-btn.active { color: var(--bg); border-color: transparent; }
-    .filter-btn[data-unit="all"].active { background: var(--text); color: var(--bg); }
-    .filter-btn[data-unit="1"].active  { background: var(--c1); }
-    .filter-btn[data-unit="2"].active  { background: var(--c2); }
-    .filter-btn[data-unit="3"].active  { background: var(--c3); }
-    .filter-btn[data-unit="4"].active  { background: var(--c4); }
-    .filter-btn[data-unit="5"].active  { background: var(--c5); }
-    .filter-btn[data-unit="6"].active  { background: var(--c6); }
-    .filter-btn[data-unit="7"].active  { background: var(--c7); }
+    .filter-btn:hover { color: var(--text); border-color: var(--gold); }
+    .filter-btn.active { color: #000; border-color: transparent; font-weight: 700; }
 
+    .filter-btn[data-unit="all"].active { background: var(--gold); }
+    .filter-btn[data-unit="1"].active   { background: var(--c1); }
+    .filter-btn[data-unit="2"].active   { background: var(--c2); }
+    .filter-btn[data-unit="3"].active   { background: var(--c3); color: #fff; }
+    .filter-btn[data-unit="4"].active   { background: var(--c4); }
+    .filter-btn[data-unit="5"].active   { background: var(--c5); }
+    .filter-btn[data-unit="6"].active   { background: var(--c6); }
+    .filter-btn[data-unit="7"].active   { background: var(--c7); }
+
+    /* ── UNIT SECTIONS ───────────────────────────────────────────────── */
     .unit-section { margin-bottom: 3rem; }
 
     .unit-header {
-      display: flex;
-      align-items: center;
-      gap: 1rem;
+      display: flex; align-items: center; gap: 1rem;
       margin-bottom: 1.25rem;
-      padding-bottom: 0.75rem;
+      padding-bottom: 0.7rem;
       border-bottom: 1px solid var(--border);
     }
 
     .unit-badge {
       font-family: var(--mono);
-      font-size: 10px;
-      font-weight: 700;
+      font-size: 10px; font-weight: 700;
       letter-spacing: 0.12em;
-      padding: 4px 10px;
-      border-radius: 4px;
+      padding: 4px 10px; border-radius: 4px;
     }
 
-    .unit-1 .unit-badge { background: rgba(61,214,140,0.15);  color: var(--c1); border: 1px solid rgba(61,214,140,0.3); }
-    .unit-2 .unit-badge { background: rgba(91,164,245,0.15);  color: var(--c2); border: 1px solid rgba(91,164,245,0.3); }
-    .unit-3 .unit-badge { background: rgba(245,166,35,0.15);  color: var(--c3); border: 1px solid rgba(245,166,35,0.3); }
-    .unit-4 .unit-badge { background: rgba(224,90,124,0.15);  color: var(--c4); border: 1px solid rgba(224,90,124,0.3); }
-    .unit-5 .unit-badge { background: rgba(167,139,250,0.15); color: var(--c5); border: 1px solid rgba(167,139,250,0.3); }
-    .unit-6 .unit-badge { background: rgba(52,209,191,0.15);  color: var(--c6); border: 1px solid rgba(52,209,191,0.3); }
-    .unit-7 .unit-badge { background: rgba(251,146,60,0.15);  color: var(--c7); border: 1px solid rgba(251,146,60,0.3); }
+    .unit-1 .unit-badge { background: rgba(245,197,24,0.15);  color: var(--c1); border: 1px solid rgba(245,197,24,0.3); }
+    .unit-2 .unit-badge { background: rgba(244,121,32,0.15);  color: var(--c2); border: 1px solid rgba(244,121,32,0.3); }
+    .unit-3 .unit-badge { background: rgba(204,32,39,0.15);   color: var(--c3); border: 1px solid rgba(204,32,39,0.3); }
+    .unit-4 .unit-badge { background: rgba(91,164,245,0.15);  color: var(--c4); border: 1px solid rgba(91,164,245,0.3); }
+    .unit-5 .unit-badge { background: rgba(255,212,72,0.15);  color: var(--c5); border: 1px solid rgba(255,212,72,0.3); }
+    .unit-6 .unit-badge { background: rgba(255,107,53,0.15);  color: var(--c6); border: 1px solid rgba(255,107,53,0.3); }
+    .unit-7 .unit-badge { background: rgba(77,184,255,0.15);  color: var(--c7); border: 1px solid rgba(77,184,255,0.3); }
 
     .unit-title {
       font-family: var(--mono);
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.05em;
-      color: var(--text);
+      font-size: 0.82rem; font-weight: 700;
+      letter-spacing: 0.05em; color: var(--text);
     }
 
     .unit-count {
       font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      margin-left: auto;
+      font-size: 11px; color: var(--muted); margin-left: auto;
     }
 
+    /* ── VOCAB GRID ──────────────────────────────────────────────────── */
     .vocab-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 0.75rem;
     }
 
+    /* ── CARDS ───────────────────────────────────────────────────────── */
     .card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -251,16 +273,13 @@
       padding: 1rem 1.1rem;
       cursor: pointer;
       transition: border-color 0.2s, background 0.2s, transform 0.15s;
-      position: relative;
-      overflow: hidden;
+      position: relative; overflow: hidden;
     }
 
     .card::before {
       content: '';
-      position: absolute;
-      left: 0; top: 0; bottom: 0;
-      width: 3px;
-      border-radius: 10px 0 0 10px;
+      position: absolute; left: 0; top: 0; bottom: 0;
+      width: 3px; border-radius: 10px 0 0 10px;
     }
 
     .unit-1 .card::before { background: var(--c1); }
@@ -272,7 +291,7 @@
     .unit-7 .card::before { background: var(--c7); }
 
     .card:hover {
-      border-color: var(--border-bright);
+      border-color: var(--gold);
       background: var(--surface2);
       transform: translateY(-1px);
     }
@@ -283,141 +302,123 @@
     .card-front, .card-back { width: 100%; }
 
     .card-back {
-      display: none;
-      flex-direction: column;
-      gap: 0.5rem;
+      display: none; flex-direction: column; gap: 0.5rem;
     }
 
     .card-number {
-      font-family: var(--mono);
-      font-size: 10px;
-      color: var(--muted);
-      margin-bottom: 0.4rem;
+      font-family: var(--mono); font-size: 10px;
+      color: var(--muted); margin-bottom: 0.4rem;
     }
 
     .card-term {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      font-weight: 700;
-      color: var(--text);
-      margin-bottom: 0.3rem;
-      line-height: 1.3;
+      font-family: var(--mono); font-size: 0.93rem; font-weight: 700;
+      color: var(--text); margin-bottom: 0.3rem; line-height: 1.3;
     }
 
     .card-term-small {
-      font-family: var(--mono);
-      font-size: 0.75rem;
-      font-weight: 700;
+      font-family: var(--mono); font-size: 0.72rem; font-weight: 700;
       color: var(--muted);
     }
 
     .card-def {
-      font-size: 13px;
-      color: var(--muted);
-      line-height: 1.6;
+      font-size: 13px; color: var(--muted); line-height: 1.6;
     }
 
     .card-hint {
-      font-size: 11px;
-      color: var(--muted);
-      opacity: 0.6;
-      margin-top: 0.5rem;
-      font-style: italic;
+      font-size: 11px; color: var(--muted); opacity: 0.5;
+      margin-top: 0.5rem; font-style: italic;
     }
 
     .card-example {
-      font-size: 12px;
-      color: var(--muted);
-      font-style: italic;
+      font-size: 12px; color: var(--muted); font-style: italic;
       border-top: 1px solid var(--border);
-      padding-top: 0.5rem;
-      margin-top: 0.25rem;
-      line-height: 1.5;
+      padding-top: 0.5rem; margin-top: 0.25rem; line-height: 1.5;
     }
 
     .flip-icon {
-      position: absolute;
-      top: 0.7rem;
-      right: 0.8rem;
-      font-size: 12px;
-      color: var(--muted);
-      opacity: 0.5;
+      position: absolute; top: 0.7rem; right: 0.8rem;
+      font-size: 12px; color: var(--muted); opacity: 0.5;
     }
 
-    .empty {
-      display: none;
-      text-align: center;
-      padding: 4rem 1rem;
-      color: var(--muted);
-      font-family: var(--mono);
-      font-size: 13px;
-    }
-
+    /* ── IDIOM TAG ───────────────────────────────────────────────────── */
     .tag-idiom {
       display: inline-block;
-      font-family: var(--mono);
-      font-size: 9px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      padding: 2px 6px;
-      border-radius: 4px;
-      background: rgba(167,139,250,0.2);
-      color: var(--c5);
-      border: 1px solid rgba(167,139,250,0.3);
-      margin-left: 6px;
-      vertical-align: middle;
+      font-family: var(--mono); font-size: 9px; font-weight: 700;
+      letter-spacing: 0.1em; text-transform: uppercase;
+      padding: 2px 6px; border-radius: 4px;
+      background: rgba(245,197,24,0.18);
+      color: var(--gold);
+      border: 1px solid rgba(245,197,24,0.35);
+      margin-left: 6px; vertical-align: middle;
     }
 
+    /* ── EMPTY STATE ─────────────────────────────────────────────────── */
+    .empty {
+      display: none; text-align: center;
+      padding: 4rem 1rem; color: var(--muted);
+      font-family: var(--mono); font-size: 13px;
+    }
+
+    /* ── FOOTER ──────────────────────────────────────────────────────── */
     footer {
-      border-top: 1px solid var(--border);
-      padding-top: 1.5rem;
-      margin-top: 1rem;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 1rem;
+      border-top: 1px solid var(--border-bright);
+      padding-top: 1.5rem; margin-top: 1rem;
+      display: flex; justify-content: space-between;
+      align-items: center; flex-wrap: wrap; gap: 1rem;
+    }
+
+    .footer-left {
+      display: flex; align-items: center; gap: 10px;
+    }
+
+    .footer-left img {
+      width: 28px; height: 28px; object-fit: contain;
+      opacity: 0.7;
     }
 
     .footer-text {
-      font-family: var(--mono);
-      font-size: 11px;
-      color: var(--muted);
-      letter-spacing: 0.05em;
+      font-family: var(--mono); font-size: 11px;
+      color: var(--muted); letter-spacing: 0.05em;
     }
 
     .footer-verse {
-      font-size: 12px;
-      color: var(--muted);
-      font-style: italic;
-      max-width: 400px;
-      text-align: right;
-      line-height: 1.5;
+      font-size: 12px; color: var(--muted); font-style: italic;
+      max-width: 400px; text-align: right; line-height: 1.5;
     }
 
+    /* ── RESPONSIVE ──────────────────────────────────────────────────── */
     @media (max-width: 600px) {
       .vocab-grid { grid-template-columns: 1fr; }
       .stats { gap: 1.2rem; }
       footer { flex-direction: column; }
       .footer-verse { text-align: left; }
+      .logo-wrap img { width: 60px; height: 60px; }
     }
   </style>
 </head>
 <body>
 <div class="wrap">
 
+  <!-- HEADER -->
   <header>
-    <div class="header-tag">Colegio Boston Flexible &nbsp;·&nbsp; 8th Grade Language Arts &nbsp;·&nbsp; Term 2 · 2026</div>
-    <h1>Vocabulary <span>Bank</span></h1>
-    <p class="subtitle">Click any card to reveal the definition — click again to flip back</p>
-    <div class="stats">
-      <div class="stat"><span class="stat-n" id="total-count">84</span><span class="stat-l">Total terms</span></div>
-      <div class="stat"><span class="stat-n">7</span><span class="stat-l">Vocabulary lists</span></div>
-      <div class="stat"><span class="stat-n" id="flipped-count">0</span><span class="stat-l">Reviewed</span></div>
+    <div class="header-inner">
+      <div class="logo-wrap">
+        <img src="logo.png" alt="Boston Flex logo" />
+      </div>
+      <div class="header-text">
+        <div class="header-tag">Colegio Boston Flexible &nbsp;·&nbsp; 8th Grade Language Arts &nbsp;·&nbsp; Term 2 · 2026</div>
+        <h1>Vocabulary <span>Bank</span></h1>
+        <p class="subtitle">Click any card to reveal the definition — click again to flip back</p>
+        <div class="stats">
+          <div class="stat"><span class="stat-n" id="total-count">84</span><span class="stat-l">Total terms</span></div>
+          <div class="stat"><span class="stat-n">7</span><span class="stat-l">Vocab lists</span></div>
+          <div class="stat"><span class="stat-n" id="flipped-count">0</span><span class="stat-l">Reviewed</span></div>
+        </div>
+      </div>
     </div>
   </header>
 
+  <!-- CONTROLS -->
   <div class="controls">
     <div class="search-wrap">
       <span class="search-icon">⌕</span>
@@ -430,7 +431,7 @@
       <button class="filter-btn" data-unit="3">Vocab #3 — Dangerous Food</button>
       <button class="filter-btn" data-unit="4">Vocab #4 — Raising Fame</button>
       <button class="filter-btn" data-unit="5">Vocab #5 — Worldwide Fame</button>
-      <button class="filter-btn" data-unit="6">Vocab #6</button>
+      <button class="filter-btn" data-unit="6">Vocab #6 — Opinions &amp; Media</button>
       <button class="filter-btn" data-unit="7">Vocab #7 — Everyday Objects</button>
     </div>
   </div>
@@ -438,8 +439,12 @@
   <div id="vocab-container"></div>
   <div class="empty" id="empty-state">No terms match your search.</div>
 
+  <!-- FOOTER -->
   <footer>
-    <span class="footer-text">CBF · Language Arts Vocabulary · 8th Grade · 2026</span>
+    <div class="footer-left">
+      <img src="logo.png" alt="Boston Flex" />
+      <span class="footer-text">CBF · Language Arts Vocabulary · 8th Grade · 2026</span>
+    </div>
     <span class="footer-verse">"Let your speech always be gracious, seasoned with salt." — Colossians 4:6</span>
   </footer>
 
@@ -488,17 +493,17 @@ const vocab = [
     unit: 3,
     unitName: "Dangerous Food (Camping Edition)",
     terms: [
-      { term: "Peanuts",       def: "A legume that grows underground; a common and potentially severe food allergen.", example: "Always check labels — peanuts can trigger dangerous allergic reactions." },
+      { term: "Peanuts",        def: "A legume that grows underground; a common and potentially severe food allergen.", example: "Always check labels — peanuts can trigger dangerous allergic reactions." },
       { term: "Mosquito bites", def: "Small, itchy, red marks on the skin caused by a mosquito piercing the skin to feed.", example: "Mosquito bites can become infected if scratched too much." },
-      { term: "Bug spray",     def: "A chemical repellent applied to skin or clothing to keep insects away.", example: "Apply bug spray before going into the forest at dusk." },
-      { term: "Smell",         def: "The characteristic scent or odor of something, detected through the nose.", example: "The smell of smoke warned us that the food was burning." },
-      { term: "Grasshopper",   def: "A jumping insect with long hind legs; eaten as a protein-rich food in some cultures.", example: "In Mexico, fried grasshoppers are a traditional snack." },
-      { term: "Alligator",     def: "A large reptile found in swamps and rivers; its meat is consumed in some regions.", example: "Alligator meat is popular in some parts of the southern United States." },
-      { term: "Pastries",      def: "Baked goods made from rich dough containing fat, such as croissants or pies.", example: "The pastries were filled with cream and fresh berries." },
-      { term: "Recipe",        def: "A set of instructions listing ingredients and steps needed to prepare a dish.", example: "Follow the recipe carefully to get the best results." },
-      { term: "Stew",          def: "A slow-cooked dish of meat and vegetables simmered together in liquid.", example: "A warm stew is perfect after a long day of hiking." },
-      { term: "Mortar",        def: "A heavy bowl-shaped vessel used with a pestle to grind or crush ingredients.", example: "She ground the spices in a mortar to release their full aroma." },
-      { term: "Pestle",        def: "A club-shaped tool used with a mortar to grind and crush ingredients.", example: "Use the pestle to crush the garlic into a smooth paste." }
+      { term: "Bug spray",      def: "A chemical repellent applied to skin or clothing to keep insects away.", example: "Apply bug spray before going into the forest at dusk." },
+      { term: "Smell",          def: "The characteristic scent or odor of something, detected through the nose.", example: "The smell of smoke warned us that the food was burning." },
+      { term: "Grasshopper",    def: "A jumping insect with long hind legs; eaten as a protein-rich food in some cultures.", example: "In Mexico, fried grasshoppers are a traditional snack." },
+      { term: "Alligator",      def: "A large reptile found in swamps and rivers; its meat is consumed in some regions.", example: "Alligator meat is popular in some parts of the southern United States." },
+      { term: "Pastries",       def: "Baked goods made from rich dough containing fat, such as croissants or pies.", example: "The pastries were filled with cream and fresh berries." },
+      { term: "Recipe",         def: "A set of instructions listing ingredients and steps needed to prepare a dish.", example: "Follow the recipe carefully to get the best results." },
+      { term: "Stew",           def: "A slow-cooked dish of meat and vegetables simmered together in liquid.", example: "A warm stew is perfect after a long day of hiking." },
+      { term: "Mortar",         def: "A heavy bowl-shaped vessel used with a pestle to grind or crush ingredients.", example: "She ground the spices in a mortar to release their full aroma." },
+      { term: "Pestle",         def: "A club-shaped tool used with a mortar to grind and crush ingredients.", example: "Use the pestle to crush the garlic into a smooth paste." }
     ]
   },
   {
@@ -575,12 +580,12 @@ const vocab = [
   }
 ];
 
-const container     = document.getElementById('vocab-container');
-const searchInput   = document.getElementById('search');
-const filterBtns    = document.querySelectorAll('.filter-btn');
-const emptyState    = document.getElementById('empty-state');
+const container      = document.getElementById('vocab-container');
+const searchInput    = document.getElementById('search');
+const filterBtns     = document.querySelectorAll('.filter-btn');
+const emptyState     = document.getElementById('empty-state');
 const flippedCountEl = document.getElementById('flipped-count');
-const totalCountEl  = document.getElementById('total-count');
+const totalCountEl   = document.getElementById('total-count');
 
 let activeUnit = 'all';
 let flipped = new Set();
@@ -593,8 +598,7 @@ function render(searchTerm = '') {
 
   vocab.forEach(unit => {
     if (activeUnit !== 'all' && activeUnit !== String(unit.unit)) {
-      globalOffset += unit.terms.length;
-      return;
+      globalOffset += unit.terms.length; return;
     }
 
     const filtered = unit.terms.filter(t =>
@@ -608,7 +612,6 @@ function render(searchTerm = '') {
 
     const section = document.createElement('div');
     section.className = `unit-section unit-${unit.unit}`;
-
     section.innerHTML = `
       <div class="unit-header">
         <span class="unit-badge">VOCAB #0${unit.unit}</span>
@@ -617,14 +620,12 @@ function render(searchTerm = '') {
       </div>
       <div class="vocab-grid" id="grid-${unit.unit}"></div>
     `;
-
     container.appendChild(section);
     const grid = section.querySelector(`#grid-${unit.unit}`);
 
     filtered.forEach((t, i) => {
       const globalIdx = unit.terms.indexOf(t) + globalOffset;
       const isFlipped = flipped.has(globalIdx);
-
       const card = document.createElement('div');
       card.className = `card${isFlipped ? ' flipped' : ''}`;
       card.dataset.idx = globalIdx;
