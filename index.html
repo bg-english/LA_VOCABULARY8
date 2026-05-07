@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>8th Grade Language Arts — Vocabulary Bank</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0b0f1a;
+      --surface: #111827;
+      --surface2: #1a2235;
+      --border: rgba(255,255,255,0.07);
+      --border-bright: rgba(255,255,255,0.15);
+      --text: #e8edf5;
+      --muted: #7a8ba0;
+      --c1: #3dd68c;
+      --c2: #5ba4f5;
+      --c3: #f5a623;
+      --c4: #e05a7c;
+      --c5: #a78bfa;
+      --c6: #34d1bf;
+      --c7: #fb923c;
+      --mono: 'Space Mono', monospace;
+      --sans: 'DM Sans', sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      font-weight: 300;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 40px 40px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .wrap { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 1.5rem 4rem; }
+
+    header {
+      padding: 3rem 0 2.5rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 2.5rem;
+    }
+
+    .header-tag {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--c1);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .header-tag::before {
+      content: '';
+      display: inline-block;
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--c1);
+      animation: pulse 2s ease-in-out infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(0.8); }
+    }
+
+    h1 {
+      font-family: var(--mono);
+      font-size: clamp(1.6rem, 4vw, 2.6rem);
+      font-weight: 700;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      color: var(--text);
+      margin-bottom: 0.6rem;
+    }
+
+    h1 span { color: var(--c1); }
+
+    .subtitle {
+      font-size: 1rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-top: 0.5rem;
+    }
+
+    .stats {
+      display: flex;
+      gap: 2rem;
+      margin-top: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .stat { display: flex; flex-direction: column; gap: 2px; }
+
+    .stat-n {
+      font-family: var(--mono);
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .stat-l {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .controls {
+      display: flex;
+      gap: 0.75rem;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+
+    .search-wrap {
+      flex: 1;
+      min-width: 200px;
+      position: relative;
+    }
+
+    .search-wrap input {
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-bright);
+      border-radius: 8px;
+      padding: 0.6rem 0.6rem 0.6rem 2.5rem;
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 14px;
+      font-weight: 300;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    .search-wrap input:focus { border-color: var(--c1); }
+    .search-wrap input::placeholder { color: var(--muted); }
+
+    .search-icon {
+      position: absolute;
+      left: 0.75rem;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    .filters {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+    }
+
+    .filter-btn {
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      border: 1px solid var(--border-bright);
+      background: var(--surface);
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+    }
+
+    .filter-btn:hover { color: var(--text); border-color: rgba(255,255,255,0.3); }
+    .filter-btn.active { color: var(--bg); border-color: transparent; }
+    .filter-btn[data-unit="all"].active { background: var(--text); color: var(--bg); }
+    .filter-btn[data-unit="1"].active  { background: var(--c1); }
+    .filter-btn[data-unit="2"].active  { background: var(--c2); }
+    .filter-btn[data-unit="3"].active  { background: var(--c3); }
+    .filter-btn[data-unit="4"].active  { background: var(--c4); }
+    .filter-btn[data-unit="5"].active  { background: var(--c5); }
+    .filter-btn[data-unit="6"].active  { background: var(--c6); }
+    .filter-btn[data-unit="7"].active  { background: var(--c7); }
+
+    .unit-section { margin-bottom: 3rem; }
+
+    .unit-header {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.75rem;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .unit-badge {
+      font-family: var(--mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      padding: 4px 10px;
+      border-radius: 4px;
+    }
+
+    .unit-1 .unit-badge { background: rgba(61,214,140,0.15);  color: var(--c1); border: 1px solid rgba(61,214,140,0.3); }
+    .unit-2 .unit-badge { background: rgba(91,164,245,0.15);  color: var(--c2); border: 1px solid rgba(91,164,245,0.3); }
+    .unit-3 .unit-badge { background: rgba(245,166,35,0.15);  color: var(--c3); border: 1px solid rgba(245,166,35,0.3); }
+    .unit-4 .unit-badge { background: rgba(224,90,124,0.15);  color: var(--c4); border: 1px solid rgba(224,90,124,0.3); }
+    .unit-5 .unit-badge { background: rgba(167,139,250,0.15); color: var(--c5); border: 1px solid rgba(167,139,250,0.3); }
+    .unit-6 .unit-badge { background: rgba(52,209,191,0.15);  color: var(--c6); border: 1px solid rgba(52,209,191,0.3); }
+    .unit-7 .unit-badge { background: rgba(251,146,60,0.15);  color: var(--c7); border: 1px solid rgba(251,146,60,0.3); }
+
+    .unit-title {
+      font-family: var(--mono);
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text);
+    }
+
+    .unit-count {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      margin-left: auto;
+    }
+
+    .vocab-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 0.75rem;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 1rem 1.1rem;
+      cursor: pointer;
+      transition: border-color 0.2s, background 0.2s, transform 0.15s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 3px;
+      border-radius: 10px 0 0 10px;
+    }
+
+    .unit-1 .card::before { background: var(--c1); }
+    .unit-2 .card::before { background: var(--c2); }
+    .unit-3 .card::before { background: var(--c3); }
+    .unit-4 .card::before { background: var(--c4); }
+    .unit-5 .card::before { background: var(--c5); }
+    .unit-6 .card::before { background: var(--c6); }
+    .unit-7 .card::before { background: var(--c7); }
+
+    .card:hover {
+      border-color: var(--border-bright);
+      background: var(--surface2);
+      transform: translateY(-1px);
+    }
+
+    .card.flipped .card-front { display: none; }
+    .card.flipped .card-back  { display: flex; }
+
+    .card-front, .card-back { width: 100%; }
+
+    .card-back {
+      display: none;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .card-number {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--muted);
+      margin-bottom: 0.4rem;
+    }
+
+    .card-term {
+      font-family: var(--mono);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 0.3rem;
+      line-height: 1.3;
+    }
+
+    .card-term-small {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--muted);
+    }
+
+    .card-def {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .card-hint {
+      font-size: 11px;
+      color: var(--muted);
+      opacity: 0.6;
+      margin-top: 0.5rem;
+      font-style: italic;
+    }
+
+    .card-example {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      border-top: 1px solid var(--border);
+      padding-top: 0.5rem;
+      margin-top: 0.25rem;
+      line-height: 1.5;
+    }
+
+    .flip-icon {
+      position: absolute;
+      top: 0.7rem;
+      right: 0.8rem;
+      font-size: 12px;
+      color: var(--muted);
+      opacity: 0.5;
+    }
+
+    .empty {
+      display: none;
+      text-align: center;
+      padding: 4rem 1rem;
+      color: var(--muted);
+      font-family: var(--mono);
+      font-size: 13px;
+    }
+
+    .tag-idiom {
+      display: inline-block;
+      font-family: var(--mono);
+      font-size: 9px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: rgba(167,139,250,0.2);
+      color: var(--c5);
+      border: 1px solid rgba(167,139,250,0.3);
+      margin-left: 6px;
+      vertical-align: middle;
+    }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding-top: 1.5rem;
+      margin-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-text {
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--muted);
+      letter-spacing: 0.05em;
+    }
+
+    .footer-verse {
+      font-size: 12px;
+      color: var(--muted);
+      font-style: italic;
+      max-width: 400px;
+      text-align: right;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .vocab-grid { grid-template-columns: 1fr; }
+      .stats { gap: 1.2rem; }
+      footer { flex-direction: column; }
+      .footer-verse { text-align: left; }
+    }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <div class="header-tag">Colegio Boston Flexible &nbsp;·&nbsp; 8th Grade Language Arts &nbsp;·&nbsp; Term 2 · 2026</div>
+    <h1>Vocabulary <span>Bank</span></h1>
+    <p class="subtitle">Click any card to reveal the definition — click again to flip back</p>
+    <div class="stats">
+      <div class="stat"><span class="stat-n" id="total-count">84</span><span class="stat-l">Total terms</span></div>
+      <div class="stat"><span class="stat-n">7</span><span class="stat-l">Vocabulary lists</span></div>
+      <div class="stat"><span class="stat-n" id="flipped-count">0</span><span class="stat-l">Reviewed</span></div>
+    </div>
+  </header>
+
+  <div class="controls">
+    <div class="search-wrap">
+      <span class="search-icon">⌕</span>
+      <input type="text" id="search" placeholder="Search terms or definitions..." />
+    </div>
+    <div class="filters">
+      <button class="filter-btn active" data-unit="all">All</button>
+      <button class="filter-btn" data-unit="1">Vocab #1 — Cooking Skills</button>
+      <button class="filter-btn" data-unit="2">Vocab #2 — Food for Thought</button>
+      <button class="filter-btn" data-unit="3">Vocab #3 — Dangerous Food</button>
+      <button class="filter-btn" data-unit="4">Vocab #4 — Raising Fame</button>
+      <button class="filter-btn" data-unit="5">Vocab #5 — Worldwide Fame</button>
+      <button class="filter-btn" data-unit="6">Vocab #6</button>
+      <button class="filter-btn" data-unit="7">Vocab #7 — Everyday Objects</button>
+    </div>
+  </div>
+
+  <div id="vocab-container"></div>
+  <div class="empty" id="empty-state">No terms match your search.</div>
+
+  <footer>
+    <span class="footer-text">CBF · Language Arts Vocabulary · 8th Grade · 2026</span>
+    <span class="footer-verse">"Let your speech always be gracious, seasoned with salt." — Colossians 4:6</span>
+  </footer>
+
+</div>
+
+<script>
+const vocab = [
+  {
+    unit: 1,
+    unitName: "Cooking Skills",
+    terms: [
+      { term: "Bake",       def: "To cook food using dry heat in an oven at a controlled temperature.", example: "We bake the cake for 35 minutes at 180°C." },
+      { term: "Boil",       def: "To heat a liquid until it reaches 100°C and bubbles rapidly.", example: "Boil the pasta for 10 minutes before draining it." },
+      { term: "Chop",       def: "To cut food into smaller pieces using a knife with quick, downward strokes.", example: "Chop the onions finely before adding them to the pan." },
+      { term: "Grate",      def: "To shred food into small pieces by rubbing it against a grater.", example: "Grate the cheese over the hot pasta." },
+      { term: "Grill",      def: "To cook food over or under direct heat, often producing char marks.", example: "Grill the chicken until it is golden and fully cooked." },
+      { term: "Mix",        def: "To combine two or more ingredients together by stirring or blending.", example: "Mix the flour, sugar, and butter until smooth." },
+      { term: "Roast",      def: "To cook food in an oven using dry, hot air, typically at high temperatures.", example: "Roast the vegetables for 25 minutes until they are crispy." },
+      { term: "Slice",      def: "To cut food into thin, flat pieces using a knife.", example: "Slice the bread evenly before making sandwiches." },
+      { term: "Savory",     def: "Having a pleasant, salty or herby flavor rather than sweet.", example: "The savory soup was perfect for a cold day." },
+      { term: "Spicy",      def: "Having a strong, hot flavor caused by spices or chili.", example: "The salsa was too spicy for some students." },
+      { term: "Disgusting", def: "Extremely unpleasant or revolting, especially to the senses of taste or smell.", example: "The burned soup tasted absolutely disgusting." },
+      { term: "Bland",      def: "Lacking strong flavor or interest; tasteless and unremarkable.", example: "The rice was bland because we forgot to add salt." },
+      { term: "Sour",       def: "Having a sharp, acidic taste like lemon juice or vinegar.", example: "The yogurt was sour but refreshing." }
+    ]
+  },
+  {
+    unit: 2,
+    unitName: "Food for Thought",
+    terms: [
+      { term: "A pinch of",    def: "A very small amount of an ingredient, roughly the amount held between two fingers.", example: "Add a pinch of salt to bring out the flavor." },
+      { term: "Pour it into",  def: "To transfer a liquid or loose substance from one container to another.", example: "Pour the batter into the baking tin carefully." },
+      { term: "First of all",  def: "A discourse marker used to introduce the first step or point in a sequence.", example: "First of all, preheat the oven to 200°C." },
+      { term: "Stir it for",   def: "To move an ingredient in circular motions for a specific duration of time.", example: "Stir it for two minutes until the sugar dissolves." },
+      { term: "Poisonous",     def: "Containing substances that cause harm, illness, or death if consumed.", example: "Some wild mushrooms are poisonous and should never be eaten." },
+      { term: "Unless",        def: "A conjunction meaning 'except if'; used to state a condition that changes the outcome.", example: "Do not eat the berries unless you are certain they are safe." },
+      { term: "Swordfish",     def: "A large, fast ocean fish with a flat, sword-like bill, commonly eaten as a steak.", example: "Swordfish is often grilled with lemon and olive oil." },
+      { term: "Jellyfish",     def: "A soft, transparent sea creature with trailing tentacles; some are edible in certain cuisines.", example: "In some Asian countries, jellyfish is served as a cold salad." },
+      { term: "Crunchy",       def: "Making a crisp, snapping sound when bitten; having a firm, brittle texture.", example: "The fresh lettuce added a crunchy texture to the sandwich." },
+      { term: "The taste of the pudding is in the eating", def: "You can only judge something properly by trying or experiencing it yourself.", example: "I was unsure about the recipe, but the taste of the pudding is in the eating — it was delicious!", idiom: true },
+      { term: "Taste",         def: "The sensation of flavor perceived through the taste buds on the tongue.", example: "She closed her eyes to fully enjoy the taste of the mango sorbet." },
+      { term: "Disgusting",    def: "Extremely unpleasant or revolting, especially to the senses.", example: "He refused to finish the meal because the texture was disgusting." }
+    ]
+  },
+  {
+    unit: 3,
+    unitName: "Dangerous Food (Camping Edition)",
+    terms: [
+      { term: "Peanuts",       def: "A legume that grows underground; a common and potentially severe food allergen.", example: "Always check labels — peanuts can trigger dangerous allergic reactions." },
+      { term: "Mosquito bites", def: "Small, itchy, red marks on the skin caused by a mosquito piercing the skin to feed.", example: "Mosquito bites can become infected if scratched too much." },
+      { term: "Bug spray",     def: "A chemical repellent applied to skin or clothing to keep insects away.", example: "Apply bug spray before going into the forest at dusk." },
+      { term: "Smell",         def: "The characteristic scent or odor of something, detected through the nose.", example: "The smell of smoke warned us that the food was burning." },
+      { term: "Grasshopper",   def: "A jumping insect with long hind legs; eaten as a protein-rich food in some cultures.", example: "In Mexico, fried grasshoppers are a traditional snack." },
+      { term: "Alligator",     def: "A large reptile found in swamps and rivers; its meat is consumed in some regions.", example: "Alligator meat is popular in some parts of the southern United States." },
+      { term: "Pastries",      def: "Baked goods made from rich dough containing fat, such as croissants or pies.", example: "The pastries were filled with cream and fresh berries." },
+      { term: "Recipe",        def: "A set of instructions listing ingredients and steps needed to prepare a dish.", example: "Follow the recipe carefully to get the best results." },
+      { term: "Stew",          def: "A slow-cooked dish of meat and vegetables simmered together in liquid.", example: "A warm stew is perfect after a long day of hiking." },
+      { term: "Mortar",        def: "A heavy bowl-shaped vessel used with a pestle to grind or crush ingredients.", example: "She ground the spices in a mortar to release their full aroma." },
+      { term: "Pestle",        def: "A club-shaped tool used with a mortar to grind and crush ingredients.", example: "Use the pestle to crush the garlic into a smooth paste." }
+    ]
+  },
+  {
+    unit: 4,
+    unitName: "Raising Fame",
+    terms: [
+      { term: "Appreciate",    def: "To recognize and value the qualities, effort, or achievements of someone or something.", example: "Students appreciate teachers who explain things clearly." },
+      { term: "Admire",        def: "To regard someone with respect, pleasure, or warm approval.", example: "Many young people admire athletes who overcome great challenges." },
+      { term: "Dislike",       def: "To find something or someone unpleasant or not enjoyable.", example: "She dislikes gossip because it harms people's reputations." },
+      { term: "Prefer",        def: "To like or choose one option over another as more desirable.", example: "He prefers documentaries to reality shows." },
+      { term: "Gossip",        def: "Casual conversation or rumors about other people's private lives, often negative.", example: "Spreading gossip can damage someone's reputation unfairly." },
+      { term: "Recommend",     def: "To suggest something as suitable, beneficial, or worth trying.", example: "I recommend watching that documentary about music history." },
+      { term: "Respect for",   def: "A feeling of deep admiration or high regard for someone due to their qualities or achievements.", example: "She has great respect for her coach's dedication." },
+      { term: "Feels",         def: "Emotional reactions or sensations experienced toward someone or something.", example: "He never hides how he feels about injustice." },
+      { term: "Reality show",  def: "A television program featuring real people in unscripted or loosely scripted situations.", example: "Reality shows often create celebrities who were previously unknown." },
+      { term: "Become famous overnight", def: "To suddenly gain widespread recognition and popularity in a very short time.", example: "After the video went viral, she became famous overnight.", idiom: true },
+      { term: "Charity events", def: "Organized activities held to raise money or awareness for a good social cause.", example: "The celebrity organized charity events to support children's hospitals." },
+      { term: "To be destined to stardom", def: "To be fated or certain to achieve great fame and success in the entertainment world.", example: "From a very young age, everyone said she was destined to stardom.", idiom: true }
+    ]
+  },
+  {
+    unit: 5,
+    unitName: "Worldwide Fame",
+    terms: [
+      { term: "Be in the public eye",  def: "To be a well-known figure who regularly receives media and public attention.", example: "Politicians are always in the public eye, so their actions are closely watched.", idiom: true },
+      { term: "Celebrity",             def: "A famous person, especially in the fields of entertainment, sports, or media.", example: "The celebrity was greeted by hundreds of fans at the airport." },
+      { term: "Eminence",              def: "The quality of being famous and highly respected within a particular field.", example: "Her eminence as a scientist earned her international recognition." },
+      { term: "High-profile",          def: "Attracting a great deal of public attention or media coverage.", example: "The high-profile trial was watched by millions around the world." },
+      { term: "Rise to fame",          def: "To gradually become well-known and celebrated by a wide audience.", example: "She rose to fame after her first album reached number one." },
+      { term: "World-famous",          def: "Known and admired by people all over the world.", example: "The world-famous musician performed to a sold-out stadium." },
+      { term: "Make a name for yourself", def: "To become well known and respected as a result of your own achievements.", example: "He worked hard to make a name for himself in the fashion industry.", idiom: true },
+      { term: "Spotlight",             def: "The center of public attention, interest, or focus.", example: "She stepped into the spotlight after winning the national competition." },
+      { term: "Big break",             def: "An opportunity or event that leads to sudden or significant success.", example: "His big break came when a famous director cast him in a blockbuster film." },
+      { term: "Victim of their own success", def: "Suffering negative consequences as a direct result of one's own achievements or popularity.", example: "The band became a victim of their own success — fame brought more stress than joy.", idiom: true },
+      { term: "Commercial",            def: "Relating to advertising or promoting a product; also a paid advertisement on TV or radio.", example: "She appeared in a commercial for a global sportswear brand." },
+      { term: "Performer",             def: "A person who entertains an audience through acting, singing, dancing, or other arts.", example: "A skilled performer can hold an audience's attention for hours." }
+    ]
+  },
+  {
+    unit: 6,
+    unitName: "Opinions & Media",
+    terms: [
+      { term: "Opinionated",    def: "Confidently and often forcefully expressing strong personal views on topics.", example: "The opinionated host sparked debate with every comment he made." },
+      { term: "Role model",     def: "A person whose behavior, values, or success others look up to and try to imitate.", example: "Athletes and teachers can both serve as powerful role models." },
+      { term: "Feel as if",     def: "To have the sense or impression that something is the case, even if not certain.", example: "After watching the documentary, I felt as if I had visited the country myself." },
+      { term: "Make a point",   def: "To express an argument or idea clearly and convincingly so others understand it.", example: "She made a clear point about the importance of recycling." },
+      { term: "Charity",        def: "Voluntary giving of help, money, or time to support people in need.", example: "The school organized a charity drive to help flood victims." },
+      { term: "Perform",        def: "To carry out an action or task; to entertain an audience through a live show.", example: "The students will perform their play in front of the whole school." },
+      { term: "Campaign",       def: "An organized series of actions aimed at achieving a specific social, political, or commercial goal.", example: "The celebrity launched a campaign against online bullying." },
+      { term: "Talk show",      def: "A television or radio program in which a host interviews guests and discusses various topics.", example: "She was invited to speak on a famous talk show about her book." },
+      { term: "First hand",     def: "Gained directly from original experience or personal observation, not from a secondary source.", example: "She had first hand knowledge of life in the countryside." },
+      { term: "Host",           def: "A person who introduces and presents a show, event, or program; to organize and present an event.", example: "The host welcomed each guest with an interesting question." },
+      { term: "Role play",      def: "To act out a scenario or situation in order to practice, explore, or understand it.", example: "We used role play to practice giving opinions in English." },
+      { term: "Priority",       def: "Something considered more important than other things and therefore dealt with first.", example: "Her top priority was to finish the project before the deadline." }
+    ]
+  },
+  {
+    unit: 7,
+    unitName: "Everyday Objects",
+    terms: [
+      { term: "A fan",           def: "An electrical device with rotating blades that circulates air to cool a room.", example: "She turned on the fan because the classroom was very hot." },
+      { term: "A candle",        def: "A cylindrical block of wax with a wick in the center, burned to produce light.", example: "We lit a candle during the power cut to see in the dark." },
+      { term: "A light bulb",    def: "A glass globe containing a filament or LED that produces light when electricity flows through it.", example: "The light bulb in the kitchen needs to be replaced." },
+      { term: "Charger",         def: "A device that supplies electrical energy to recharge a battery-powered object.", example: "I forgot my charger and my phone died before lunch." },
+      { term: "Remote control",  def: "A handheld electronic device used to operate equipment such as a TV from a distance.", example: "He changed the channel with the remote control." },
+      { term: "Heater",          def: "An appliance that generates heat to warm a room or space.", example: "She turned on the heater because the temperature dropped at night." },
+      { term: "Plug",            def: "A connector that fits into a wall socket to supply electricity to a device.", example: "Pull out the plug before cleaning the appliance." },
+      { term: "Switch",          def: "A device that controls the flow of electricity by opening or closing an electrical circuit.", example: "Flip the switch to turn on the lights in the hallway." },
+      { term: "Air conditioner", def: "A system that cools, filters, and controls the temperature and humidity of the air in a room.", example: "The air conditioner made the summer heat much more bearable." },
+      { term: "Matches",         def: "Small sticks with a combustible tip that produce a flame when struck against a rough surface.", example: "She used matches to light the camping stove." },
+      { term: "Gadgets",         def: "Small electronic devices or clever tools, usually designed to perform a specific function.", example: "The science fair was full of creative gadgets invented by students." },
+      { term: "Inventions",      def: "Objects, processes, or systems that have been newly created or devised for the first time.", example: "Many inventions from the 20th century changed the way we live." }
+    ]
+  }
+];
+
+const container     = document.getElementById('vocab-container');
+const searchInput   = document.getElementById('search');
+const filterBtns    = document.querySelectorAll('.filter-btn');
+const emptyState    = document.getElementById('empty-state');
+const flippedCountEl = document.getElementById('flipped-count');
+const totalCountEl  = document.getElementById('total-count');
+
+let activeUnit = 'all';
+let flipped = new Set();
+
+function render(searchTerm = '') {
+  container.innerHTML = '';
+  let anyVisible = false;
+  let totalVisible = 0;
+  let globalOffset = 0;
+
+  vocab.forEach(unit => {
+    if (activeUnit !== 'all' && activeUnit !== String(unit.unit)) {
+      globalOffset += unit.terms.length;
+      return;
+    }
+
+    const filtered = unit.terms.filter(t =>
+      t.term.toLowerCase().includes(searchTerm.toLowerCase()) ||
+      t.def.toLowerCase().includes(searchTerm.toLowerCase())
+    );
+
+    if (filtered.length === 0) { globalOffset += unit.terms.length; return; }
+    anyVisible = true;
+    totalVisible += filtered.length;
+
+    const section = document.createElement('div');
+    section.className = `unit-section unit-${unit.unit}`;
+
+    section.innerHTML = `
+      <div class="unit-header">
+        <span class="unit-badge">VOCAB #0${unit.unit}</span>
+        <span class="unit-title">${unit.unitName}</span>
+        <span class="unit-count">${filtered.length} terms</span>
+      </div>
+      <div class="vocab-grid" id="grid-${unit.unit}"></div>
+    `;
+
+    container.appendChild(section);
+    const grid = section.querySelector(`#grid-${unit.unit}`);
+
+    filtered.forEach((t, i) => {
+      const globalIdx = unit.terms.indexOf(t) + globalOffset;
+      const isFlipped = flipped.has(globalIdx);
+
+      const card = document.createElement('div');
+      card.className = `card${isFlipped ? ' flipped' : ''}`;
+      card.dataset.idx = globalIdx;
+
+      const idiomTag = t.idiom ? `<span class="tag-idiom">idiom</span>` : '';
+
+      card.innerHTML = `
+        <span class="flip-icon">${isFlipped ? '↩' : '↪'}</span>
+        <div class="card-front">
+          <div class="card-number">${String(i + 1).padStart(2, '0')}</div>
+          <div class="card-term">${t.term}${idiomTag}</div>
+          <div class="card-def">${t.def.substring(0, 65)}${t.def.length > 65 ? '…' : ''}</div>
+          <div class="card-hint">Tap to reveal full definition</div>
+        </div>
+        <div class="card-back">
+          <div class="card-term-small">${t.term}</div>
+          <div class="card-def">${t.def}</div>
+          ${t.example ? `<div class="card-example">"${t.example}"</div>` : ''}
+        </div>
+      `;
+
+      card.addEventListener('click', () => {
+        const idx = parseInt(card.dataset.idx);
+        if (flipped.has(idx)) {
+          flipped.delete(idx);
+          card.classList.remove('flipped');
+          card.querySelector('.flip-icon').textContent = '↪';
+        } else {
+          flipped.add(idx);
+          card.classList.add('flipped');
+          card.querySelector('.flip-icon').textContent = '↩';
+        }
+        flippedCountEl.textContent = flipped.size;
+      });
+
+      grid.appendChild(card);
+    });
+
+    globalOffset += unit.terms.length;
+  });
+
+  emptyState.style.display = anyVisible ? 'none' : 'block';
+  totalCountEl.textContent = totalVisible;
+}
+
+searchInput.addEventListener('input', () => render(searchInput.value));
+
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    activeUnit = btn.dataset.unit;
+    render(searchInput.value);
+  });
+});
+
+render();
+</script>
+</body>
+</html>
