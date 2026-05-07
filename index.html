@@ -679,6 +679,7 @@ filterBtns.forEach(btn => {
     btn.classList.add('active');
     activeUnit = btn.dataset.unit;
     render(searchInput.value);
+    container.scrollIntoView({ behavior: 'smooth', block: 'start' });
   });
 });
 
